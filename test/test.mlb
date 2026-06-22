@@ -1,0 +1,10 @@
+(* Test executable basis: the kdf library (which pulls in the vendored
+ * sml-crypto + sml-codec) plus the harness, vectors and runner. *)
+$(SML_LIB)/basis/basis.mlb
+../src/kdf.mlb
+harness.sml
+support.sml
+test_hkdf.sml
+test_scrypt.sml
+entry.sml
+main.sml
