@@ -1,5 +1,7 @@
 # sml-kdf
 
+[![CI](https://github.com/sjqtentacles/sml-kdf/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-kdf/actions/workflows/ci.yml)
+
 Key-derivation functions in pure Standard ML, complementing the PBKDF2 already
 in [`sml-crypto`](https://github.com/sjqtentacles/sml-crypto):
 
