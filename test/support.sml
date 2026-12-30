@@ -21,6 +21,9 @@ struct
         Char.chr (hd (String.sub (s, 2*i)) * 16 + hd (String.sub (s, 2*i+1)))))
     end
 
+  (* true only for the documented exception, unlike Harness.checkRaises *)
+  fun raisesKdf f = (ignore (f ()); false) handle Kdf.Kdf _ => true | _ => false
+
   fun toHex s =
     String.concat (List.map (fn c =>
       let val v = Char.ord c

@@ -16,7 +16,7 @@ dependencies, and **deterministic** — byte-identical under both
 
 ## Status
 
-- 24 assertions, green on MLton and Poly/ML (byte-identical output).
+- 34 assertions, green on MLton and Poly/ML (byte-identical output).
 - Vendors `sml-crypto` + `sml-codec` (Layout B), so the repo builds standalone.
 - Validated against the **official RFC vectors**:
   - **RFC 5869 Appendix A** — HKDF-SHA256 test cases 1, 2 and 3 (PRK **and** OKM,
@@ -116,7 +116,7 @@ val scrypt : {password:string, salt:string, n:int, r:int, p:int, dkLen:int}
 | `Hkdf.extract prf {salt, ikm}` | HKDF-Extract: `PRK = HMAC(salt, ikm)`; a zero-length salt is replaced by HashLen zero bytes per RFC 5869 |
 | `Hkdf.expand prf {prk, info, len}` | HKDF-Expand to `len` bytes; raises `Kdf` if `len > 255*HashLen` |
 | `Hkdf.derive prf {salt, ikm, info, len}` | `expand (extract …)` in one call |
-| `scrypt {password, salt, n, r, p, dkLen}` | RFC 7914 scrypt; `n` is the cost (a power of two > 1), `r` the block factor, `p` the parallelisation factor; raises `Kdf` on invalid parameters |
+| `scrypt {password, salt, n, r, p, dkLen}` | RFC 7914 scrypt; `n` is the cost (a power of two > 1), `r` the block factor, `p` the parallelisation factor; raises `Kdf` on invalid parameters, including `n >= 2^(16*r)` (RFC 7914 section 6) and `128*r*p` or `dkLen` above 2^30 bytes |
 
 ### Conventions
 

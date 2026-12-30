@@ -45,5 +45,15 @@ struct
         (String.size (Kdf.Hkdf.expand Kdf.HmacSha256 {prk=prk, info="", len=255*32}) = 255*32)
       val () = checkRaises "expand over-length raises"
         (fn () => Kdf.Hkdf.expand Kdf.HmacSha256 {prk=prk, info="", len=255*32+1})
+      fun expandRaises prf len =
+        raisesKdf (fn () => Kdf.Hkdf.expand prf {prk=prk, info="", len=len})
+      val () = check "expand one over max raises Kdf"
+        (expandRaises Kdf.HmacSha256 (255*32+1) andalso expandRaises Kdf.HmacSha512 (255*64+1))
+      val () = check "expand near 2^31 raises Kdf, not Overflow"
+        (List.all (expandRaises Kdf.HmacSha256) [2147483616, 2147483617, 2147483647]
+         andalso List.all (expandRaises Kdf.HmacSha512) [2147483584, 2147483585, 2147483647])
+      val () = check "expand negative length raises Kdf" (expandRaises Kdf.HmacSha256 ~1)
+      val () = checkString "expand length 0 is empty"
+        ("", Kdf.Hkdf.expand Kdf.HmacSha256 {prk=prk, info="", len=0})
     in () end
 end
